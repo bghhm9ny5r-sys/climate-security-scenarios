@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate-Security Field Scenarios</title>
+<style>
+  :root {
+    --ink: #1a1c1a;
+    --paper: #f7f5ef;
+    --line: #d8d3c4;
+    --clay: #b5532a;
+    --moss: #4a5c3d;
+    --muted: #6b6557;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+    padding: 1.5rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 700;
+  }
+  h1 { font-size: 1.6rem; margin-top: 0.4rem; line-height: 1.2; }
+  .progress {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .context {
+    background: #efece3;
+    border-left: 3px solid var(--moss);
+    padding: 0.9rem 1rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .prompt { font-size: 1.1rem; margin-bottom: 1.4rem; }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.7rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover { border-color: var(--moss); background: #fafaf7; }
+  .option:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+  .option:disabled { cursor: default; opacity: 0.55; }
+  .option.chosen { border-color: var(--clay); border-width: 2px; }
+  .feedback {
+    margin-top: 0.5rem;
+    padding: 1rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback .verdict {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .feedback.good { background: #eef1e8; border-left: 3px solid var(--moss); }
+  .feedback.good .verdict { color: var(--moss); }
+  .feedback.partial { background: #f3ede2; border-left: 3px solid #b58a2a; }
+  .feedback.partial .verdict { color: #8a6818; }
+  .feedback.weak { background: #f3e8e2; border-left: 3px solid var(--clay); }
+  .feedback.weak .verdict { color: var(--clay); }
+  .next {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-top: 1.2rem;
+    display: none;
+  }
+  .next.show { display: inline-block; }
+  .next:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .option { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">Field Decision Module</span>
+  <h1>Climate-Security Scenarios</h1>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  Training prototype. Scenarios are illustrative and do not constitute operational guidance.
+</footer>
+
+<script>
+const scenarios = [
+  {
+    context: "Unity State. Late dry season. You are a field officer covering an area with overlapping pastoralist and farming communities.",
+    prompt: "Rainfall is well below the seasonal average. Pastoralist groups are moving south earlier than usual, into farming areas before the harvest. Local leaders report rising friction. What is your first step?",
+    options: [
+      {
+        text: "Convene a joint meeting of pastoralist and farmer representatives immediately.",
+        verdict: "partial",
+        feedback: "Dialogue matters, but convening before you understand the specific drivers risks surfacing the wrong issues or hardening positions. Information first would make any dialogue you call more effective."
+      },
+      {
+        text: "Coordinate with JMAC and field colleagues to assess movement patterns and historical flashpoints.",
+        verdict: "good",
+        feedback: "Strong. Grounding your response in movement data and past conflict patterns lets you target the intervention where it matters and anticipate escalation before it happens."
+      },
+      {
+        text: "Report the tension up the chain and await guidance.",
+        verdict: "weak",
+        feedback: "Reporting is necessary, but waiting passively can let a preventable situation deteriorate. Early analysis and coordination at your level add value while you keep leadership informed."
+      }
+    ]
+  },
+  {
+    context: "The same area, two weeks later. Your assessment confirmed a known flashpoint where a single water point is now shared under stress.",
+    prompt: "A rumour is spreading that an upstream community has deliberately diverted water. Tensions are climbing quickly. How do you respond?",
+    options: [
+      {
+        text: "Verify the rumour against hydrological and field data before any community engagement.",
+        verdict: "good",
+        feedback: "Strong. Acting on an unverified rumour can amplify it. Confirming what is actually happening to the water source lets you correct misinformation with credibility."
+      },
+      {
+        text: "Issue a public statement urging calm across both communities.",
+        verdict: "partial",
+        feedback: "Calming messaging has a place, but a statement that does not address the specific claim can read as dismissive and may deepen mistrust if the underlying facts are unclear."
+      },
+      {
+        text: "Treat the diversion as fact and raise it with the upstream community's leadership.",
+        verdict: "weak",
+        feedback: "Acting on an unverified claim risks legitimising misinformation and damaging your standing as a neutral actor. Verification has to come first."
+      }
+    ]
+  }
+];
+
+let current = 0;
+const app = document.getElementById('app');
+const progress = document.getElementById('progress');
+
+function render() {
+  const s = scenarios[current];
+  progress.textContent = `Scenario ${current + 1} of ${scenarios.length}`;
+  app.innerHTML = `
+    <div class="context">${s.context}</div>
+    <p class="prompt">${s.prompt}</p>
+    <div id="options"></div>
+    <div class="feedback" id="feedback"><span class="verdict" id="verdict"></span><span id="feedbacktext"></span></div>
+    <button class="next" id="next">${current < scenarios.length - 1 ? 'Next scenario' : 'Restart'}</button>
+  `;
+  const optionsWrap = document.getElementById('options');
+  s.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt.text;
+    btn.onclick = () => choose(i);
+    optionsWrap.appendChild(btn);
+  });
+}
+
+function choose(i) {
+  const s = scenarios[current];
+  const opt = s.options[i];
+  const buttons = document.querySelectorAll('.option');
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === i) b.classList.add('chosen');
+  });
+  const fb = document.getElementById('feedback');
+  document.getElementById('verdict').textContent =
+    opt.verdict === 'good' ? 'Strong choice' : opt.verdict === 'partial' ? 'Workable, with caveats' : 'Reconsider';
+  document.getElementById('feedbacktext').textContent = opt.feedback;
+  fb.className = 'feedback show ' + opt.verdict;
+  document.getElementById('next').classList.add('show');
+  document.getElementById('next').onclick = nextScenario;
+}
+
+function nextScenario() {
+  current = (current + 1) % scenarios.length;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
